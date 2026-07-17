@@ -1,16 +1,14 @@
 from fastapi import FastAPI
+from app.routers.github_router import router
 
-from app.database import Base, engine
+app = FastAPI()
 
-import app.models
-
-Base.metadata.create_all(bind=engine)
-
-app = FastAPI(
-    title="ANZERO-AI",
-    version="0.1.0"
+app.include_router(
+    router,
+    prefix="/repositories",
+    tags=["Repositories"]
 )
 
 @app.get("/")
 def home():
-    return {"message": "Backend Running"}
+    return {"message": "Running"}
