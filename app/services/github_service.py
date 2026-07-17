@@ -44,3 +44,38 @@ def get_repository(owner: str, repo: str):
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail=str(e)
         )
+def get_pull_requests(owner: str, repo: str):
+
+    repository = github.get_repo(f"{owner}/{repo}")
+
+    pull_requests = repository.get_pulls(
+        state="all"
+    )
+
+    result = []
+
+    for pr in pull_requests:
+
+        result.append({
+
+            "github_pr_id": pr.id,
+
+            "number": pr.number,
+
+            "title": pr.title,
+
+            "state": pr.state,
+
+            "author": pr.user.login,
+
+            "created_at": pr.created_at,
+
+            "updated_at": pr.updated_at,
+
+            "merged": pr.is_merged(),
+
+            "url": pr.html_url
+
+        })
+
+    return result
